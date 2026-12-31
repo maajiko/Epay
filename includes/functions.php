@@ -1099,12 +1099,13 @@ function get_invite_uid($code){
 }
 
 function currency_convert($from, $to, $amount){
+	if($from === $to) return $amount;
 	$param = [
 		'from' => $from,
 		'to' => $to,
 		'amount' => $amount
 	];
-	$url = 'https://api.exchangerate.host/convert?'.http_build_query($param);
+	$url = 'https://allratestoday.com/api/compat/exchangerate-host/convert?'.http_build_query($param);
 	$data = get_curl($url);
 	$arr = json_decode($data, true);
 	if($arr['success']===true){
